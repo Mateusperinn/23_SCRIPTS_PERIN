@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 18</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:350px;
+}
+
+h2{ color:#8b0000; }
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:10px;
+    border:2px solid #8b0000;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Caixa Eletrônico</h2>
+
+<input id="valor" type="number" placeholder="Valor do saque">
+
+<button onclick="sacar()">Sacar</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function sacar(){
+
+let valor = parseInt(document.getElementById("valor").value);
+
+if(valor < 10 || valor > 900){
+    document.getElementById("res").innerText = "Valor inválido";
+    return;
+}
+
+let notas100 = Math.floor(valor / 100);
+valor %= 100;
+
+let notas50 = Math.floor(valor / 50);
+valor %= 50;
+
+let notas20 = Math.floor(valor / 20);
+valor %= 20;
+
+let notas10 = Math.floor(valor / 10);
+
+document.getElementById("res").innerText =
+"100: " + notas100 +
+"\n50: " + notas50 +
+"\n20: " + notas20 +
+"\n10: " + notas10;
+
+}
+</script>
+
+</body>
+</html>

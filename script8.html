@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 8</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:350px;
+}
+
+h2{ color:#8b0000; }
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:10px;
+    border:2px solid #8b0000;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Aumento Salarial</h2>
+
+<input id="salario" type="number" placeholder="Digite o salário">
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function calcular(){
+
+let salario = parseFloat(document.getElementById("salario").value);
+
+let percentual = 0;
+
+if(salario <= 1480){
+    percentual = 20;
+}
+else if(salario <= 1900){
+    percentual = 15;
+}
+else if(salario <= 2500){
+    percentual = 10;
+}
+else{
+    percentual = 5;
+}
+
+let aumento = salario * percentual / 100;
+let novo = salario + aumento;
+
+document.getElementById("res").innerText =
+"Salário antigo: R$ " + salario.toFixed(2) +
+"\nPercentual: " + percentual + "%" +
+"\nAumento: R$ " + aumento.toFixed(2) +
+"\nNovo salário: R$ " + novo.toFixed(2);
+
+}
+</script>
+
+</body>
+</html>

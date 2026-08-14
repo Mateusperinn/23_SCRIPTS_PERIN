@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 17</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:340px;
+}
+
+h2{ color:#8b0000; }
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:10px;
+    border:2px solid #8b0000;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Centenas, Dezenas e Unidades</h2>
+
+<input id="n" type="number" placeholder="Número menor que 1000">
+
+<button onclick="verificar()">Verificar</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function verificar(){
+
+let n = parseInt(document.getElementById("n").value);
+
+let centenas = Math.floor(n / 100);
+let dezenas = Math.floor((n % 100) / 10);
+let unidades = n % 10;
+
+let texto = "";
+
+if(centenas > 0){
+    texto += centenas + " centena(s)";
+}
+
+if(dezenas > 0){
+    if(texto != "") texto += ", ";
+    texto += dezenas + " dezena(s)";
+}
+
+if(unidades > 0){
+    if(texto != "") texto += " e ";
+    texto += unidades + " unidade(s)";
+}
+
+document.getElementById("res").innerText = texto;
+
+}
+</script>
+
+</body>
+</html>

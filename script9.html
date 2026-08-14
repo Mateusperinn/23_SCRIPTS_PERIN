@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 9</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:380px;
+}
+
+h2{ color:#8b0000; }
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:10px;
+    border:2px solid #8b0000;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+    white-space:pre-line;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Folha de Pagamento</h2>
+
+<input id="valorHora" type="number" placeholder="Valor da hora">
+<input id="horas" type="number" placeholder="Horas trabalhadas">
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function calcular(){
+
+let valorHora = parseFloat(document.getElementById("valorHora").value);
+let horas = parseFloat(document.getElementById("horas").value);
+
+let salarioBruto = valorHora * horas;
+
+let ir = 0;
+
+if(salarioBruto <= 2112){
+    ir = 0;
+}
+else if(salarioBruto <= 2826.65){
+    ir = salarioBruto * 0.075;
+}
+else if(salarioBruto <= 3751.05){
+    ir = salarioBruto * 0.15;
+}
+else if(salarioBruto <= 4664.68){
+    ir = salarioBruto * 0.225;
+}
+else{
+    ir = salarioBruto * 0.275;
+}
+
+let sindicato = salarioBruto * 0.03;
+let fgts = salarioBruto * 0.11;
+
+let totalDescontos = ir + sindicato;
+
+let liquido = salarioBruto - totalDescontos;
+
+document.getElementById("res").innerText =
+"Salário Bruto: R$ " + salarioBruto.toFixed(2) +
+"\nIR: R$ " + ir.toFixed(2) +
+"\nSindicato: R$ " + sindicato.toFixed(2) +
+"\nFGTS (empresa): R$ " + fgts.toFixed(2) +
+"\nSalário Líquido: R$ " + liquido.toFixed(2);
+
+}
+</script>
+
+</body>
+</html>

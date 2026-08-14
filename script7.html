@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 7</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:320px;
+}
+
+h2{ color:#8b0000; }
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:10px;
+    border:2px solid #8b0000;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Turno do aluno</h2>
+
+<input id="turno" type="text" placeholder="M / V / N">
+
+<button onclick="verificar()">Verificar</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function verificar(){
+
+let t = document.getElementById("turno").value.toUpperCase();
+
+let res = "";
+
+if(t == "M"){
+    res = "Bom Dia!";
+}
+else if(t == "V"){
+    res = "Boa Tarde!";
+}
+else if(t == "N"){
+    res = "Boa Noite!";
+}
+else{
+    res = "Valor Inválido!";
+}
+
+document.getElementById("res").innerText = res;
+
+}
+</script>
+
+</body>
+</html>

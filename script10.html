@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 10</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    width:320px;
+}
+
+h2{ color:#8b0000; }
+
+input{
+    width:80%;
+    padding:10px;
+    margin-top:10px;
+    border:2px solid #8b0000;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Dia da Semana</h2>
+
+<input id="dia" type="number" placeholder="1 a 7">
+
+<button onclick="verificar()">Verificar</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function verificar(){
+
+let d = parseInt(document.getElementById("dia").value);
+
+let res = "";
+
+switch(d){
+    case 1: res = "Domingo"; break;
+    case 2: res = "Segunda-feira"; break;
+    case 3: res = "Terça-feira"; break;
+    case 4: res = "Quarta-feira"; break;
+    case 5: res = "Quinta-feira"; break;
+    case 6: res = "Sexta-feira"; break;
+    case 7: res = "Sábado"; break;
+    default: res = "Valor inválido";
+}
+
+document.getElementById("res").innerText = res;
+
+}
+</script>
+
+</body>
+</html>

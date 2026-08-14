@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Exercício 21</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#8b0000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+}
+
+h2{ color:#8b0000; }
+
+button{
+    margin-top:10px;
+    width:100%;
+    padding:10px;
+    background:#8b0000;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    color:#8b0000;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Crime</h2>
+
+<button onclick="ver()">Responder perguntas</button>
+
+<div class="resultado" id="res"></div>
+
+<button onclick="window.location.href='index.html'">Voltar ao site</button>
+
+</div>
+
+<script>
+function ver(){
+
+let sim = 0;
+
+if(confirm("Telefonou para a vítima?")) sim++;
+if(confirm("Esteve no local do crime?")) sim++;
+if(confirm("Mora perto da vítima?")) sim++;
+if(confirm("Devia para a vítima?")) sim++;
+if(confirm("Já trabalhou com a vítima?")) sim++;
+
+let r = "";
+
+if(sim == 2) r = "Suspeita";
+else if(sim == 3 || sim == 4) r = "Cúmplice";
+else if(sim == 5) r = "Assassino";
+else r = "Inocente";
+
+document.getElementById("res").innerText = r;
+
+}
+</script>
+
+</body>
+</html>
